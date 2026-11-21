@@ -32,7 +32,8 @@ signal is extreme. Hypotheses, expected directions and verdict categories:
 > has been executed once and its results are published locally. H1, H2 and
 > H3 have been interpreted; H2 is reported descriptively because the
 > fixed-sequence gate from H1 to H2 is closed. The pre-specified H1
-> robustness analyses have been executed once and interpreted; H4 is pending.
+> robustness analyses have been executed once and interpreted. H4 and its
+> backtesting extension are implemented but not yet executed.
 > The repository contains no licensed data, models or empirical results.
 
 **Implemented and tested on synthetic data**
@@ -69,7 +70,7 @@ The forecast-only design evidence behind the H1 specification was regenerated
 from the saved signals by a committed diagnostic, without reading any outcome
 (pre-analysis plan, "Reproducibility of the evidence").
 
-**Pre-specified but not yet implemented**
+**Implemented and tested on synthetic data, not yet executed**
 
 - H4 and its separate secondary backtesting extension.
 
@@ -96,7 +97,7 @@ evidence about the software, not about any hypothesis. The empirical results
 so far are the descriptive out-of-sample forecasting diagnostics, the frozen
 H1–H3 core inference and the pre-specified H1 robustness analyses, each run
 once on the real outcomes and reported under the pre-specified rules whatever
-their direction. H4 is pending.
+their direction. H4 is implemented but not yet executed.
 
 ## Repository
 

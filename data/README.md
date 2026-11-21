@@ -40,6 +40,7 @@ python -m venv .venv
 .venv\Scripts\python -m disagreement.diagnostics.forecast_performance              # dry run only (see Forecasting diagnostics)
 .venv\Scripts\python -m disagreement.inference.run                                 # dry run only (see Inference)
 .venv\Scripts\python -m disagreement.inference.robustness                          # dry run only (see H1 robustness)
+.venv\Scripts\python -m disagreement.inference.h4                                  # dry run only (see H4)
 .venv\Scripts\python -m pytest                           # synthetic tests
 ```
 
@@ -99,6 +100,7 @@ data/
     forecast_performance/         monthly rank IC of the five signals, summary.json
     inference/                    H1-H3 inference results, manifest.json, summary.json
     h1_robustness/                remaining H1 robustness analyses, manifest.json, summary.json
+    h4/                           H4 comparison and backtesting extension, manifest.json, summary.json
 ```
 
 ## Successful run
@@ -208,8 +210,8 @@ committed or pasted into an external service.
   pre-analysis plan other than specification B, the raw outcome and the HAC
   lags (excluding 2021, raw, range and MAD disagreement, ten bins,
   leave-one-family-out, subperiods) are not part of this result set; they
-  have their own command (see H1 robustness). H4 and its backtesting
-  extension are not implemented.
+  have their own command (see H1 robustness), as do H4 and its backtesting
+  extension (see H4).
 
 **Verifying a result set.** Verification uses the Python API; the command
 has no verification option. Pass the data directory and the configuration
@@ -277,3 +279,35 @@ and none alters the H1 verdict.
 
 Verify a result set with
 `disagreement.inference.robustness.verify_robustness(path, DataPaths(Path('data')), DEFAULT_CONFIG)`.
+
+## H4
+
+The pre-specified H4 selection-rule comparison and its secondary backtesting
+extension (pre-analysis plan, "H4"). Both are descriptive and kept in
+separate tables.
+
+```
+.venv\Scripts\python -m disagreement.inference.h4            # dry run
+.venv\Scripts\python -m disagreement.inference.h4 --execute  # load, compute, publish
+```
+
+- **Without `--execute`** only the configuration is read.
+- **With `--execute`** the command first verifies `diagnostics/inference/` and
+  `diagnostics/h1_robustness/` with their inputs. It then loads each OOS year's
+  conditional disagreement, H2 controls (the raw realized volatility) and
+  target, which are hashed like the inference inputs.
+- **Destination:** `--output-dir`, default `data/diagnostics/h4/`, checked like
+  the inference destination and never replaced. No holding is written.
+
+| File | Content |
+|---|---|
+| `comparison.csv` | per variant the long–short mean of observed returns over the common months (HAC at lag 6, Sharpe ratio); per filter the paired difference against no filter |
+| `comparison_coverage.csv` | per variant and leg: mean and minimum coverage, months below 0.95, coverage difference against no filter, removals and shortfalls |
+| `comparison_monthly.csv` | one row per month, variant and leg: leg sizes, removals, finite returns, coverage, leg mean, common month |
+| `backtest.csv` | per portfolio, missing-return scenario and cost case: mean, volatility, Sharpe ratio (all months, hypothetical per-unit-notional returns), maximum drawdown, final wealth and stop month (stopped at the first nonpositive wealth), turnover, substituted weight |
+| `backtest_paired.csv` | per filter, scenario and cost case: the paired net difference against no filter (HAC at lag 6) |
+| `backtest_monthly.csv` | one row per month, portfolio and scenario: fixed-weight leg returns, turnover, substituted weight, undefined drift (the leg is reopened at turnover 0.5) |
+| `manifest.json`, `summary.json` | input and output SHA-256; completion marker with the frozen H4 metadata, written last |
+
+Verify a result set with
+`disagreement.inference.h4.verify_h4(path, DataPaths(Path('data')), DEFAULT_CONFIG)`.
