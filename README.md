@@ -33,7 +33,7 @@ signal is extreme. Hypotheses, expected directions and verdict categories:
 > H3 have been interpreted; H2 is reported descriptively because the
 > fixed-sequence gate from H1 to H2 is closed. The pre-specified H1
 > robustness analyses have been executed once and interpreted. H4 and its
-> backtesting extension are implemented but not yet executed.
+> backtesting extension have been executed once and interpreted.
 > The repository contains no licensed data, models or empirical results.
 
 **Implemented and tested on synthetic data**
@@ -65,14 +65,12 @@ signal is extreme. Hypotheses, expected directions and verdict categories:
   range and MAD disagreement measures; ten signal bins; leave-one-family-out
   ensembles; the two subperiods 1985–2004 and 2005–2024 (descriptive;
   executed once).
+- *H4:* the frozen selection-rule comparison and its separate secondary
+  backtesting extension (descriptive; executed once).
 
 The forecast-only design evidence behind the H1 specification was regenerated
 from the saved signals by a committed diagnostic, without reading any outcome
 (pre-analysis plan, "Reproducibility of the evidence").
-
-**Implemented and tested on synthetic data, not yet executed**
-
-- H4 and its separate secondary backtesting extension.
 
 The robustness checks executed with the core inference are specification B,
 the raw `ret_next` outcome and the HAC lags 0 and 12.
@@ -95,9 +93,9 @@ The test suite (`python -m pytest`) checks that the code implements the
 pre-specified computations, using synthetic inputs only. Passing tests are
 evidence about the software, not about any hypothesis. The empirical results
 so far are the descriptive out-of-sample forecasting diagnostics, the frozen
-H1–H3 core inference and the pre-specified H1 robustness analyses, each run
-once on the real outcomes and reported under the pre-specified rules whatever
-their direction. H4 is implemented but not yet executed.
+H1–H3 core inference, the pre-specified H1 robustness analyses and H4 with its
+backtesting extension, each run once on the real outcomes and reported under
+the pre-specified rules whatever their direction.
 
 ## Repository
 
