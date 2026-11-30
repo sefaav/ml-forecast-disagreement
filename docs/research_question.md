@@ -69,7 +69,10 @@ Secondary (H3):
   and study its relation to future stock returns. This project does not
   replicate that return-level test. It asks whether disagreement modifies the
   reliability of a common machine-learning signal at comparable signal levels.
-- **Sun (2026), "What Does Machine Forecast Disagreement Measure?".** It allows
+- **Sun (2026), "Dissecting Machine Forecast Disagreement: Investor
+  Disagreement versus Model Uncertainty"** (title registered with DOI
+  10.2139/ssrn.7355578; "What Does Machine Forecast Disagreement Measure?"
+  has been reported for the SSRN record and is unverified). It allows
   investors to consider multiple forecasting specifications and decomposes
   total machine forecast dispersion into disagreement across investors and
   model uncertainty within investors. This is related to, but not identical to,

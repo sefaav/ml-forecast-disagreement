@@ -387,6 +387,15 @@ decision rule changes.
   0.675613 after). The recorded figures and all tolerances are unchanged. The
   checkpoint then passed: 31 of 31 checks computed, five discrepancies
   resolved, none unresolved. No outcome-based H1–H4 result was examined.
+- **Clarification (2026-11-29).** The regeneration also reran the
+  synthetic-outcome simulations of the design-evidence module; no new
+  experiment was run and the frozen methodology is unchanged. In the
+  boundary scenario, A's rejection rate moved from 17.3% (2026-11-09) to
+  18.0% (2026-11-15), that is 52 against 54 of 300 replications, and from
+  19.0% to 18.7% with the frozen HAC $`L = 6`$; B and C were unchanged at
+  4.0% and 4.3% (5.3% and 5.7% with HAC). The 2026-11-09 figures in the plan
+  are kept as recorded; the working paper reports the 2026-11-15 results,
+  which use the final corrected signals.
 
 ## 2026-11-15 — Post-outcome observation: return coverage and the H4 wording
 
