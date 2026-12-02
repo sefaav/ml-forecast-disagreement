@@ -70,9 +70,8 @@ Secondary (H3):
   replicate that return-level test. It asks whether disagreement modifies the
   reliability of a common machine-learning signal at comparable signal levels.
 - **Sun (2026), "Dissecting Machine Forecast Disagreement: Investor
-  Disagreement versus Model Uncertainty"** (title registered with DOI
-  10.2139/ssrn.7355578; "What Does Machine Forecast Disagreement Measure?"
-  has been reported for the SSRN record and is unverified). It allows
+  Disagreement versus Model Uncertainty"** (SSRN Working Paper, DOI
+  10.2139/ssrn.7355578). It allows
   investors to consider multiple forecasting specifications and decomposes
   total machine forecast dispersion into disagreement across investors and
   model uncertainty within investors. This is related to, but not identical to,
@@ -108,6 +107,6 @@ Secondary (H3):
   reliability.
 - That the paper introduces new machine-learning models or seeks to maximize
   predictive performance.
-- That the proposed hypotheses are true. All empirical claims remain to be
-  tested, and no results are assumed in advance.
+- That the proposed hypotheses are true. Each was tested once under its
+  pre-specified rule, and no result was assumed in advance.
 - That the relationship between disagreement and subsequent returns is causal.

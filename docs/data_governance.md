@@ -43,7 +43,7 @@ interpret the WRDS licence terms.
 
 ## Tests
 
-- Tests will use clearly synthetic fixtures, never licensed data.
+- Tests use clearly synthetic fixtures, never licensed data.
 
 ## Data sources and pipeline
 

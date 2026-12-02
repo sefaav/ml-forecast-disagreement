@@ -5,6 +5,11 @@
 /data/*
 !/data/README.md
 
+# Manuscript: the working paper is kept local until its public release.
+# Everything under paper/ is ignored except paper/README.md.
+/paper/*
+!/paper/README.md
+
 # Generated results may contain stock- or date-level information derived from
 # licensed CRSP/WRDS data. Ignored by default; add files explicitly if needed.
 /experiments/results/*
@@ -66,22 +71,6 @@ htmlcov/
 # Jupyter
 # ==========================================================================
 .ipynb_checkpoints/
-
-# ==========================================================================
-# LaTeX build artifacts (paper/ only)
-# ==========================================================================
-paper/**/*.aux
-paper/**/*.bbl
-paper/**/*.blg
-paper/**/*.fdb_latexmk
-paper/**/*.fls
-paper/**/*.log
-paper/**/*.out
-paper/**/*.synctex.gz
-paper/**/*.toc
-paper/**/*.lof
-paper/**/*.lot
-paper/main.pdf
 
 # ==========================================================================
 # Editors and OS

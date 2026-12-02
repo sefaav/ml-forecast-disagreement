@@ -1,3 +1,8 @@
+> **Note (2026-12-02).** This is the original research proposal, kept as a
+> historical record. The pre-specified analyses have since been executed once;
+> see the [README](../README.md) for the current status. Statements below such
+> as "remain to be tested" describe the project before execution.
+
 # Working Title
 
 When Do Machine-Learning Equity Signals Deserve Trust? Cross-Model Disagreement

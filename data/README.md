@@ -80,8 +80,9 @@ aggregate information only.
 ```
 data/
   raw/
-    crsp/                         CRSP extract, one file per year, and _manifest.json
+    crsp/stkmthsecuritydata/      CRSP extract, one file per year, and _manifest.json
     osap/                         OSAP archive
+  provenance/                     local SHA-256 inventory of the CRSP extraction
   interim/                        temporary files, removed by build
   processed/
     universe/                     U_t members, one file per year
@@ -113,8 +114,9 @@ than the release pinned in `configs/baseline.yaml` (SHA-256) is rejected.
 ## Forecasting diagnostics
 
 Descriptive out-of-sample evaluation of the saved forecasts, separate from the
-H1–H3 inference; it tests no hypothesis. It reads the saved outcomes and is
-guarded like the inference:
+H1–H3 inference; it tests no hypothesis. It reads the saved outcomes; its
+safeguards are narrower than those of the inference
+([reproducibility](../docs/reproducibility.md)):
 
 ```
 .venv\Scripts\python -m disagreement.diagnostics.forecast_performance            # dry run

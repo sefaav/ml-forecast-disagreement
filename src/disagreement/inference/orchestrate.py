@@ -25,10 +25,10 @@ the same Fama-MacBeth inference. Raw-return evidence never enters a verdict.
 No stock-level table is kept in the result, no file is written, and nothing
 is estimated, ranked or tested here beyond those calls.
 
-Pre-specified robustness analyses still outstanding before any analysis of
-real outcomes (pre-analysis plan, "Robustness and subperiods"): excluding
-2021, the raw, range and MAD disagreement measures, 10 bins,
-leave-one-family-out, the two subperiods.
+The remaining pre-specified robustness analyses (pre-analysis plan,
+"Robustness and subperiods") are computed separately by
+``disagreement.inference.robustness``: excluding 2021, the raw, range and MAD
+disagreement measures, 10 bins, leave-one-family-out, the two subperiods.
 """
 
 from __future__ import annotations

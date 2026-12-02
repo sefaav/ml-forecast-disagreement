@@ -33,7 +33,8 @@ signal is extreme. Hypotheses, expected directions and verdict categories:
 > H3 have been interpreted; H2 is reported descriptively because the
 > fixed-sequence gate from H1 to H2 is closed. The pre-specified H1
 > robustness analyses have been executed once and interpreted. H4 and its
-> backtesting extension have been executed once and interpreted.
+> backtesting extension have been executed once and interpreted. A working
+> paper reporting these results has been drafted and is not yet public.
 > The repository contains no licensed data, models or empirical results.
 
 **Implemented and tested on synthetic data**
@@ -78,7 +79,7 @@ the raw `ret_next` outcome and the HAC lags 0 and 12.
 ## Protocol
 
 The research protocol was frozen on 2026-11-09 and amended once on
-2026-11-10, before any outcome was examined:
+2026-11-10, before any outcome-based H1–H4 result was examined:
 
 - [docs/pre_analysis_plan.md](docs/pre_analysis_plan.md): data, forecasts,
   estimation protocol, decision rules, robustness analyses, H3 and H4;
@@ -97,12 +98,40 @@ H1–H3 core inference, the pre-specified H1 robustness analyses and H4 with its
 backtesting extension, each run once on the real outcomes and reported under
 the pre-specified rules whatever their direction.
 
+## Setup
+
+Python 3.11 or later; the exact tested environment (Python 3.13, Windows) is
+pinned in `requirements-lock.txt`:
+
+```
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-lock.txt
+.venv\Scripts\python -m pip install -e . --no-deps
+.venv\Scripts\python -m pytest
+```
+
+The tests need no data. Running the pipeline requires licensed CRSP access
+through WRDS and the pinned OSAP release
+([data pipeline](docs/data_pipeline.md), [data/README.md](data/README.md)).
+Execution order, integrity checks and limitations:
+[docs/reproducibility.md](docs/reproducibility.md).
+
 ## Repository
 
 | Path | Content |
 |---|---|
 | `src/disagreement/` | data pipeline, forecasts, signals, controls, diagnostics, inference |
-| `tests/` | synthetic tests |
-| `configs/baseline.yaml` | frozen baseline configuration |
+| `tests/` | synthetic tests, run on CI by `.github/workflows/tests.yml` |
+| `configs/` | frozen baseline configuration |
 | `docs/` | research question, hypotheses, protocol, data pipeline, governance |
+| `experiments/results/` | optional local output area, ignored by Git |
+| `paper/` | local working paper, ignored by Git except [paper/README.md](paper/README.md) |
 | `data/` | local licensed data, ignored by Git; commands in [data/README.md](data/README.md) |
+
+## Licence and data
+
+The code is released under the [MIT License](LICENSE). That licence does not
+cover the working paper, which will carry its own notice, or any data: CRSP
+data are licensed through WRDS and are neither included
+nor redistributable, so replication requires licensed CRSP access. The OSAP
+release is publicly available from its authors.

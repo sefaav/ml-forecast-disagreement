@@ -1,5 +1,9 @@
 # Hypotheses
 
+> **Note (2026-12-02).** The text below is the pre-specification, kept as
+> written. The analyses have since been executed once under these rules; see
+> the [README](../README.md) for the current status.
+
 These hypotheses are specified before any empirical results are produced. No
 return-based results exist yet. Amendments made before any return is examined
 are recorded in [methodology_changes.md](methodology_changes.md); the
